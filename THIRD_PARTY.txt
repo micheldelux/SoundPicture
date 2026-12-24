@@ -1,0 +1,50 @@
+SoundPicture – third-party components / külső összetevők
+====================================================
+
+SoundPicture itself is licensed under the GNU GPL v3 or later (LICENSE.txt).
+It uses the following components. The Python packages are installed by SoundPicture.bat
+or bundled into the portable build by Keszits_exe.bat; each keeps its own license.
+
+Required / kötelező
+-------------------
+PySide6 (Qt for Python)     LGPL v3 (Qt: LGPL v3)                 https://doc.qt.io/qtforpython/
+numpy                       BSD 3-Clause                          https://numpy.org
+sounddevice                 MIT                                   https://python-sounddevice.readthedocs.io
+  PortAudio                 MIT                                   https://www.portaudio.com
+  ASIO support              Steinberg ASIO SDK, GPL v3 option     https://www.steinberg.net/developers/
+                            ASIO is a trademark and software of Steinberg Media Technologies GmbH.
+
+Recommended / ajánlott
+----------------------
+pedalboard (Spotify)        GPL v3 (includes JUCE – GPL v3,       https://github.com/spotify/pedalboard
+                            Rubber Band – GPL v2+, LAME, and
+                            others listed in its own README)
+                            Used for VST3 plug-ins, time stretch, resampling and MP3 export.
+                            VST is a trademark of Steinberg Media Technologies GmbH.
+
+Optional / választható (speech recognition / beszédfelismerés)
+--------------------------------------------------------------
+faster-whisper              MIT                                   https://github.com/SYSTRAN/faster-whisper
+CTranslate2                 MIT                                   https://github.com/OpenNMT/CTranslate2
+onnxruntime                 MIT                                   https://onnxruntime.ai
+PyAV / FFmpeg               BSD 3-Clause / LGPL                   https://pyav.org
+tokenizers, huggingface_hub Apache 2.0                            https://huggingface.co
+Whisper models              MIT (downloaded on first use)         https://github.com/openai/whisper
+
+Build tool / építőeszköz
+------------------------
+PyInstaller                 GPL v2 with bootloader exception      https://pyinstaller.org
+
+File formats / fájlformátumok
+-----------------------------
+The Soundscape .ARR / .TAK and DAT backup readers and writers were written from scratch
+by studying files created by Soundscape, for interoperability. No SSL code is used.
+The AAF writer uses a template structure (the standard AAF class dictionary, no audio)
+taken from an AAF file exported by Soundscape 7.2.
+The Pro Tools .ptx reader is a Python port of the format description in Ardour's
+ptformat library (LGPL v2.1+), https://github.com/zamaudio/ptformat .
+DAWproject: open format by Bitwig and PreSonus, https://github.com/bitwig/dawproject .
+
+"Soundscape" and "SSL" are trademarks of Solid State Logic. "Pro Tools" is a trademark of
+Avid Technology. "Cubase" and "Nuendo" are trademarks of Steinberg Media Technologies GmbH.
+SoundPicture is not affiliated with any of these companies.

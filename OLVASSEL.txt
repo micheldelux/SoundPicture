@@ -1,0 +1,118 @@
+SoundPicture – HD-rekorder és szerkesztő a Soundscape munkamenetével, Soundscape-hardver nélkül
+==========================================================================================
+
+A SoundPicture (eredeti nevén Hangkép) egy közönséges Windowsos PC-n fut, bármilyen ASIO-hangkártyával. Megnyitja és
+menti a Soundscape 7.2 .ARR arrangementeket, olvassa a régebbi Soundscape-projekteket és a
+Soundscape DAT-mentéseket, és AAF-en, illetve DAWprojecten keresztül projektet cserél más
+DAW-okkal. A felület, az eszközök és a billentyűk a Soundscape-et követik, így egy
+Soundscape-felhasználó azonnal dolgozni tud vele.
+
+Egy magyar hangoskönyv-producer készíttette, aki 30 éve dolgozik Soundscape-pel – először a
+saját stúdiójának. Szabad szoftverként osztja meg, abban a reményben, hogy más
+Soundscape-felhasználóknak is hasznos lesz, és lesz, aki továbbfejleszti.
+
+A SOUNDPICTURE FÜGGETLEN PROGRAM. Nem az SSL (Solid State Logic) terméke, és semmilyen
+kapcsolatban nem áll vele; az SSL nem támogatja és nem ellenőrizte. A „Soundscape” és az
+„SSL” a jogtulajdonosaik védjegyei. A csomag semmilyen SSL-szoftvert vagy -fájlt nem tartalmaz.
+
+A kód nagy része mesterséges intelligencia (Claude, Anthropic) segítségével készült, a szerző
+irányításával, napi stúdiómunkában kipróbálva.
+
+
+ÁLLAPOT
+-------
+Béta. Egy stúdióban naponta használják (Windows, Universal Audio Apollo, ASIO), a szerző saját
+Soundscape-projektjein és DAT-szalagjain kipróbálva. Más Soundscape-verziók, más hardverek és
+más projektek biztosan hoznak még meglepetést – kérjük, jelezd őket. Tarts biztonsági mentést:
+ha a SoundPicture felülír egy .ARR-t, az előző változat .ARR.bak néven megmarad.
+
+Egyelőre csak Windowsra. A felület magyar vagy angol (Beállítások → Nyelv).
+
+
+MIT TUD
+-------
+Soundscape-kompatibilitás
+- Soundscape 7.2 .ARR (AFFV2.8) megnyitása és mentése; a mentett fájl a Soundscape 7.2-ben is
+  megnyílik. A sztereó sávok bal/jobb mono sávpárként kerülnek az ARR-be.
+- A régebbi AFFV2.1 / 2.2 projektek olvasása (a .TAK hangfájlokból WAV lesz).
+- Soundscape DAT-mentések (BUF V1.8) visszaállítása: a szalagot bitpontosan, digitális
+  bemeneten (S/PDIF vagy AES, a hangkártya órajele a DAT-ról) kell felvenni két mono vagy egy
+  sztereó sávra. A leállítás után a SoundPicture felismeri a mentést, és kibontja a take-eket és az
+  arrangementet. Felvett WAV-ból utólag is megnyitható.
+
+Csere más programokkal
+- AAF export és import (Nuendo, Cubase, Pro Tools, Logic…)
+- DAWproject export és import (Cubase 14+, Bitwig, Studio One…)
+- Kísérleti Pro Tools .ptx import
+
+Felvétel és szerkesztés
+- Felvétel tetszőleges számú mono vagy sztereó sávra, 16 / 24 / 32 bit float, 44,1–192 kHz,
+  punch in / out, auto punch, Cubase-féle take-alsávok
+- A Soundscape eszközei (mozgatás, másolás, vágás, trim, fade, hangerő, némítás, törlés…) a bal
+  és a jobb egérgombra, és egy kombinált egéreszköz: közepét húzva mozgatás, szélét húzva
+  eleje/vége, felső sarkokban fade, felül középen hangerő
+- Roncsolásmentes, utólag szerkeszthető zajkapu (NoiseGate), mint a Soundscape-ben
+- Kijelölt szegmensek bounce-olása egy szegmensbe; sáv bounce-olása pluginekkel
+- Keverő folyamatos panorámával, VST3 pluginek késleltetés-kiegyenlítéssel, több kimenet
+- Talkback a rendezőnek
+
+Hangoskönyves eszközök
+- Szövegablak (PDF / DOC / DOCX / TXT), amely követheti a lejátszást
+- Punch and roll javítás, javítandó-jelölők, hosszú szünetek keresése, szobahang-kitöltés
+- Szájcsattanás-javítás, levegővételek halkítása, hangszín- és hangerő-illesztés
+- Hangosságmérő (EBU R128 / ACX), fejezetenkénti export WAV / MP3-ba ACX-beállításokkal
+- Választható beszédfelismerés (faster-whisper) a felolvasás és a szöveg összevetéséhez
+
+
+LETÖLTÉS ÉS TELEPÍTÉS
+---------------------
+Python és programozói tudás nem kell. Válassz:
+
+- SoundPicture-x.y.z-Setup.exe – telepítő (ajánlott). A Program Files mappába teszi a
+  programot, felveszi a Start menübe, kérésre az asztalra is, és a .hkp projekteket dupla
+  kattintással megnyitja. Eltávolítás: Gépház → Alkalmazások.
+- SoundPicture-x.y.z-portable.zip – csomagold ki bárhová (pendrive-ra is), és indítsd a
+  SoundPicture.exe-t. A beállítások a program mellett maradnak, semmi nem települ.
+
+Windows 10 vagy 11, 64 bites. Utána: Beállítások → Hangkártya, válaszd ki az ASIO-meghajtót,
+a bemeneteket és a kimeneteket.
+
+A program nincs digitálisan aláírva (az évente pénzbe kerül), ezért első indításkor a Windows
+SmartScreen azt írhatja: „A Windows megvédte a számítógépét”. Kattints a „További
+információ” → „Futtatás mindenképp” gombra. Ha jobban szeretnéd, a forrásból magad is
+elkészítheted, lásd lent.
+
+
+FEJLESZTŐKNEK: FUTTATÁS ÉS ÉPÍTÉS FORRÁSBÓL
+-------------------------------------------
+A SoundPicture Pythonban készült (3.12 vagy 3.13 ajánlott).
+- Futtatás forrásból: dupla kattintás a SoundPicture.bat-ra. Első indításkor telepíti a
+  szükséges csomagokat (PySide6, numpy, sounddevice, pedalboard; kérésre a faster-whisper-t).
+- A hordozható zip és a telepítő elkészítése: Keszits_exe.bat. Az eredmény a Kiadas mappába
+  kerül. A telepítőhöz az ingyenes Inno Setup 6 kell (winget install JRSoftware.InnoSetup).
+- GitHubon ugyanez az Actions fülön is lefuttatható (.github/workflows/build-windows.yml,
+  „Run workflow”); a kész fájlok a futás Artifacts részében jelennek meg.
+
+A Gépi felolvasás menühöz egy külön magyar szövegfelolvasó program kell, amely nincs a
+csomagban; nélküle a menü csak jelzi, hogy nem talál felolvasót.
+
+
+KÖZREMŰKÖDÉS
+------------
+Szívesen fogadunk hibajelentést, rosszul megnyíló Soundscape-fájlt (gyakran egy .ARR és egy
+rövid leírás is elég), javítást és új funkciót. Írd meg a Soundscape-verziót, a hangkártyát,
+és hogy mit vártál.
+
+
+LICENC
+------
+Copyright (C) 2026 a SoundPicture szerzői.
+
+Ez a program szabad szoftver: terjeszthető és módosítható a Free Software Foundation által
+kiadott GNU General Public License 3. vagy (választásod szerint) bármely későbbi változata
+szerint. Abban a reményben terjesztjük, hogy hasznos lesz, de GARANCIA NÉLKÜL, még az
+eladhatóságra vagy egy adott célra való alkalmasságra vonatkozó hallgatólagos garanciát is
+beleértve. Részletek: LICENSE.txt (angolul).
+
+A külső összetevők és licencük: THIRD_PARTY.txt. Minden kiadás forráskódja a letöltések
+mellett elérhető, ahogy a GPL előírja.
