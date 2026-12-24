@@ -1,0 +1,57 @@
+# Builds the Windows portable zip and the installer on GitHub's servers.
+# Run it by hand: Actions -> Build Windows -> Run workflow. The results appear under the run's "Artifacts".
+# (To build automatically for every version tag, add   push: tags: ['v*']   under "on:".)
+name: Build Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install packages
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller PySide6 numpy sounddevice pedalboard faster-whisper
+
+      - name: Read version
+        id: ver
+        shell: pwsh
+        run: |
+          $m = Select-String -Path ui.py -Pattern "VERSION = '([0-9.]+)'"
+          "version=$($m.Matches[0].Groups[1].Value)" >> $env:GITHUB_OUTPUT
+
+      - name: Build SoundPicture.exe
+        run: |
+          python -m PyInstaller --noconfirm --clean --distpath Portable --workpath _build_tmp SoundPicture.spec
+          copy OLVASSEL.txt Portable\SoundPicture\
+          copy README.md Portable\SoundPicture\
+          copy LICENSE.txt Portable\SoundPicture\
+          copy THIRD_PARTY.txt Portable\SoundPicture\
+
+      - name: Portable zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force Kiadas | Out-Null
+          Compress-Archive -Path Portable\SoundPicture -DestinationPath "Kiadas\SoundPicture-${{ steps.ver.outputs.version }}-portable.zip"
+
+      - name: Installer
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=${{ steps.ver.outputs.version }}" installer\SoundPicture.iss
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SoundPicture-${{ steps.ver.outputs.version }}-windows
+          path: Kiadas/*
