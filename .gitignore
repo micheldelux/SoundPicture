@@ -1,0 +1,9 @@
+__pycache__/
+_build_env/
+_build_tmp/
+Portable/
+Kiadas/
+*.ini
+cache/
+soundpicture_hiba.txt
+beszedfelismeres_kihagyva.txt
